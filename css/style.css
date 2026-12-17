@@ -58,6 +58,27 @@
     #149f8c 74%,
     #6fae3f 100%
   );
+  --holo-foil: linear-gradient(
+    105deg,
+    #2f6d55 0%,
+    #98efcf 7%,
+    #f7ffff 12%,
+    #6ed2ff 17%,
+    #4267e8 23%,
+    #c4b6ff 29%,
+    #ff8ed2 35%,
+    #ffd0e6 40%,
+    #fff3b0 45%,
+    #ffffff 50%,
+    #8cf4c4 56%,
+    #1b9b7a 62%,
+    #d7ffef 68%,
+    #7cb8ff 74%,
+    #6e4ad9 80%,
+    #ff9fd0 86%,
+    #ffe9a8 92%,
+    #2f6d55 100%
+  );
 }
 
 *,
@@ -347,6 +368,55 @@ button {
   -webkit-text-fill-color: transparent;
   color: #3e7f49;
   animation: holoShift 8s linear infinite;
+}
+
+/* 首页标题里的“会反光”：镭射箔叠层 + 随光扫过的镜面高光 */
+.holo-title {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(3px 4px 0 rgba(35, 51, 42, 0.16));
+}
+
+.holo-title .holo-text {
+  display: inline-block;
+  background-image: var(--holo-foil);
+  background-size: 140% 100%;
+  background-repeat: repeat;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.018em, 1.6px) rgba(35, 51, 42, 0.32);
+  animation: holoFoilShift 13s linear infinite;
+}
+
+.holo-title .holo-glare {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background-image: linear-gradient(
+    112deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.98) 42%,
+    rgba(255, 255, 255, 0.4) 45%,
+    transparent 51%,
+    rgba(35, 51, 42, 0.16) 53%,
+    transparent 58%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  background-position: -180% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  opacity: 0.9;
+  animation: holoGlintSweep 7.5s ease-in-out infinite;
 }
 
 .section {
@@ -1756,6 +1826,27 @@ button {
   }
 }
 
+@keyframes holoFoilShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 350% 50%;
+  }
+}
+
+@keyframes holoGlintSweep {
+  0% {
+    background-position: -180% 50%;
+  }
+  35% {
+    background-position: 160% 50%;
+  }
+  100% {
+    background-position: 160% 50%;
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -1885,6 +1976,10 @@ button {
 
   .hero-art {
     min-height: 340px;
+  }
+
+  .holo-title {
+    filter: drop-shadow(2px 3px 0 rgba(35, 51, 42, 0.16));
   }
 
   .mascot-wrap {
@@ -2064,6 +2159,8 @@ button {
     transition-duration: 0.001ms !important;
   }
 
+  .holo-title .holo-text,
+  .holo-title .holo-glare,
   .mascot-wrap,
   .notes-mascot,
   .sprig {
