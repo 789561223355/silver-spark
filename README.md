@@ -2,11 +2,12 @@
 
 第二个站点：个人 IP 站。装我的梦、我的愿景、生活手记，以及工作的一面。
 
-- **当前状态**：本地初版，尚未发布到 GitHub Pages
+- **线上地址**：https://789561223355.github.io/silver-spark/
+- **仓库**：https://github.com/789561223355/silver-spark
 - **视觉方向**：镭射银箔 × 俏皮手账 × 原创 IP「闪闪」（一只镜面球小猫）
 - **工作串联**：首页「工作的一面」和导航里的「工作台」都指向
-  [经营工作台](https://789561223355.github.io/ops-desk/)；等新站发布后，再在
-  `ops-desk` 里补一条回链，两边就真正串起来了
+  [经营工作台](https://789561223355.github.io/ops-desk/)；`ops-desk` 页脚也已补上
+  「另一面 → 银闪闪」的回链，两边已双向串联
 - **灵感来源**：[👧🏻做个人网站用到的skills和tips！](https://xhslink.com/o/6W6DsvhzsOk)
   （参考它的方法：先定风格 → 拆图层/拆元素 → 让 IP 形象有互动）
 
@@ -107,17 +108,12 @@ flomo 的 MCP 连接可以搜索/读取旧笔记，但需要 MAX 会员和个人
 页面不是一次性生成后就结束：`index.html` 的内容由 JS 渲染，`site.js` / `flomo.js`
 是你的内容源，后面改内容不用动 HTML。
 
-## 发布建议（待你确认）
+## 线上发布
 
-建议新建一个公开仓库 **`silver-spark`**，GitHub Pages 地址为：
-
-`https://789561223355.github.io/silver-spark/`
-
-发布后我会：
-
-1. 在新站底部把「经营工作台」链接检查一遍；
-2. 在 `ops-desk` 首页/页脚补一条「生活的一面 → 银闪闪」的回链；
-3. 如果需要，把两个站放在一起做导航串联。
+- 站点：https://789561223355.github.io/silver-spark/
+- 仓库：https://github.com/789561223355/silver-spark （public）
+- 已开启 GitHub Pages（`main` 分支 / 根目录 / HTTPS）
+- `ops-desk` 页脚已补回链「另一面 → 银闪闪」
 
 ## 待替换 / 待确认
 
@@ -126,7 +122,6 @@ flomo 的 MCP 连接可以搜索/读取旧笔记，但需要 MAX 会员和个人
 - 你的小红书 / 微信 / 邮箱等联系方式
 - flomo 公开标签（当前默认 `#手记`）
 - 是否要用 flomo MAX 的 MCP 做自动同步
-- 是否发布，以及发布仓库名（建议 `silver-spark`）
 
 ## 参考与致谢
 
