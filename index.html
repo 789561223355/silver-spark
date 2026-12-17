@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+  <link rel="stylesheet" href="css/mascot-mask.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -47,6 +48,8 @@
 
       <div class="hero-art">
         <div class="halo" aria-hidden="true"></div>
+        <div class="mascot-platform" aria-hidden="true"></div>
+        <div class="mascot-ground" aria-hidden="true"></div>
         <span class="sparkle sp-1" aria-hidden="true"></span>
         <span class="sparkle sp-2" aria-hidden="true"></span>
         <span class="float-sticker fs-1" aria-hidden="true">dream big ✦</span>
@@ -58,10 +61,28 @@
         <div class="mascot-wrap" id="mascot">
           <div class="mascot-stage">
             <img class="mascot-img" src="assets/xiaoqian.png" width="510" height="774" alt="小茜，绿色长发、黑色猫耳兜帽和小猫发饰的 Q 版少女">
-            <span class="eye-glint glint-left" aria-hidden="true"></span>
-            <span class="eye-glint glint-right" aria-hidden="true"></span>
+            <span class="mascot-light" aria-hidden="true"></span>
+            <span class="mascot-shade" aria-hidden="true"></span>
+            <span class="mascot-tint" aria-hidden="true"></span>
+            <svg class="mascot-eyes" viewBox="0 0 510 774" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="eye-feather" filterUnits="userSpaceOnUse" x="0" y="0" width="510" height="774">
+                  <feGaussianBlur stdDeviation="1.6" />
+                </filter>
+                <mask id="eye-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="510" height="774">
+                  <g fill="#ffffff" filter="url(#eye-feather)">
+                    <ellipse cx="188" cy="347" rx="40" ry="15" />
+                    <ellipse cx="322" cy="346" rx="38" ry="15" />
+                  </g>
+                </mask>
+              </defs>
+              <g mask="url(#eye-mask)">
+                <image id="mascot-eye-shift" href="assets/xiaoqian.png" x="0" y="0" width="510" height="774" />
+              </g>
+            </svg>
           </div>
         </div>
+        <span class="sprig sprig-front" aria-hidden="true"><img src="assets/leaf-sprig.svg" alt=""></span>
         <div class="ip-tag">
           <span class="ip-tag-name" data-bind="nickname">小茜</span>
           <span class="ip-tag-role" data-bind="mascotRole">梦想收集员</span>

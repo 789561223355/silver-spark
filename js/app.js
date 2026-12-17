@@ -2,7 +2,7 @@
    一根茜草 · 交互与渲染
    - 首页：梦、愿景、最近手记、工作桥、关于
    - 手记页：全部手记 + 标签筛选
-   - IP 形象：星芒跟随鼠标 + 轻摆
+   - IP 形象：眼球分层跟随 + 3D 轻摆 + 场景视差
    ============================================================ */
 
 (function () {
@@ -229,14 +229,22 @@
     }
   }
 
-  /* ---------- IP 小茜：星芒跟随 + 轻摆 ---------- */
+  /* ---------- IP 小茜：眼球跟随 + 3D 轻摆 + 场景视差 ---------- */
 
   function initMascotMotion() {
     var mascot = document.getElementById("mascot");
     if (!mascot) return;
     var stage = mascot.querySelector(".mascot-stage");
     if (!stage) return;
-    var glints = Array.prototype.slice.call(mascot.querySelectorAll(".eye-glint"));
+    var eyeShift = mascot.querySelector("#mascot-eye-shift");
+    var heroArt = mascot.closest(".hero-art");
+    var halo = heroArt ? heroArt.querySelector(".halo") : null;
+    var ground = heroArt ? heroArt.querySelector(".mascot-ground") : null;
+    var floatStickers = heroArt ? Array.prototype.slice.call(heroArt.querySelectorAll(".float-sticker")) : [];
+    var sparkles = heroArt ? Array.prototype.slice.call(heroArt.querySelectorAll(".sparkle")) : [];
+    var sprigA = heroArt ? heroArt.querySelector(".sprig-a img") : null;
+    var sprigB = heroArt ? heroArt.querySelector(".sprig-b img") : null;
+    var sprigFront = heroArt ? heroArt.querySelector(".sprig-front img") : null;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var target = { x: 0, y: 0 };
     var current = { x: 0, y: 0 };
@@ -244,7 +252,7 @@
     function aim(clientX, clientY) {
       var rect = mascot.getBoundingClientRect();
       var centerX = rect.left + rect.width / 2;
-      var centerY = rect.top + rect.height * 0.42;
+      var centerY = rect.top + rect.height * 0.44;
       var dx = clientX - centerX;
       var dy = clientY - centerY;
       var distance = Math.hypot(dx, dy) || 1;
@@ -266,13 +274,45 @@
     function paint() {
       var x = current.x;
       var y = current.y;
+
       stage.style.transform =
-        "perspective(900px) rotateY(" + (x * 3.4).toFixed(2) + "deg) rotateX(" +
-        (-y * 2.7).toFixed(2) + "deg) translate3d(" +
-        (x * 4).toFixed(2) + "px, " + (y * 3).toFixed(2) + "px, 0)";
-      glints.forEach(function (el) {
-        el.style.transform = "translate3d(" + (x * 5).toFixed(2) + "px, " + (y * 3.6).toFixed(2) + "px, 0)";
+        "perspective(760px) rotateY(" + (x * 5.2).toFixed(2) + "deg) rotateX(" +
+        (-y * 3.5).toFixed(2) + "deg) translate3d(" +
+        (x * 6.5).toFixed(2) + "px, " + (y * 4.2).toFixed(2) + "px, 0)";
+
+      if (eyeShift) {
+        eyeShift.setAttribute(
+          "transform",
+          "translate(" + (x * 7).toFixed(2) + " " + (y * 3.2).toFixed(2) + ")"
+        );
+      }
+
+      var lightX = 64 + x * 28;
+      var lightY = 30 + y * 22;
+      stage.style.setProperty("--light-x", lightX.toFixed(1) + "%");
+      stage.style.setProperty("--light-y", lightY.toFixed(1) + "%");
+      stage.style.setProperty("--shade-x", (100 - lightX).toFixed(1) + "%");
+      stage.style.setProperty("--shade-y", (100 - lightY).toFixed(1) + "%");
+
+      if (halo) {
+        halo.style.transform =
+          "translate3d(" + (-x * 10).toFixed(2) + "px, " + (-y * 6).toFixed(2) + "px, 0)";
+      }
+      if (ground) {
+        ground.style.transform =
+          "translateX(-50%) translate3d(" + (x * 8).toFixed(2) + "px, " + (y * 3).toFixed(2) + "px, 0)";
+      }
+      floatStickers.forEach(function (el, i) {
+        var k = (i % 2 === 0 ? 1 : -1) * (4 + i * 1.6);
+        el.style.translate = (x * k).toFixed(2) + "px " + (y * k * 0.6).toFixed(2) + "px";
       });
+      sparkles.forEach(function (el, i) {
+        var k = (i % 2 === 0 ? -1 : 1) * 5;
+        el.style.translate = (x * k).toFixed(2) + "px " + (y * k * 0.6).toFixed(2) + "px";
+      });
+      if (sprigA) sprigA.style.translate = (-x * 5).toFixed(2) + "px " + (-y * 3).toFixed(2) + "px";
+      if (sprigB) sprigB.style.translate = (x * 4).toFixed(2) + "px " + (y * 2.5).toFixed(2) + "px";
+      if (sprigFront) sprigFront.style.translate = (-x * 10).toFixed(2) + "px " + (-y * 6).toFixed(2) + "px";
     }
 
     if (reduce) {
