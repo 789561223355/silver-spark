@@ -10,7 +10,7 @@
 
   var S = window.SILVER || {};
   var meta = window.FLOMO_META || {};
-  var baseTag = (S.flomo && S.flomo.baseTag) || meta.baseTag || "手记";
+  var baseTag = (S.flomo && S.flomo.baseTag) || meta.baseTag || "札记本";
   var allPosts = (Array.isArray(window.FLOMO_POSTS) ? window.FLOMO_POSTS : [])
     .slice()
     .sort(function (a, b) {
@@ -114,7 +114,11 @@
     var tags = tagsWithoutBase(post.tags);
     var images = Array.isArray(post.images)
       ? '<div class="note-images">' + post.images.map(function (src) {
-          return '<img src="' + esc(src) + '" alt="" loading="lazy" />';
+          return (
+            '<a class="note-image-link" href="' + esc(src) + '" target="_blank" rel="noopener" aria-label="查看手记配图原图" title="查看原图">' +
+              '<img src="' + esc(src) + '" alt="" loading="lazy" />' +
+            '</a>'
+          );
         }).join("") + '</div>'
       : "";
     return (

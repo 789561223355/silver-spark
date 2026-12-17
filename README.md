@@ -29,7 +29,7 @@ notes.html               手记页
 css/style.css            全部样式（设计令牌在 :root）
 css/mascot-mask.css      小茜剪影遮罩（由 xiaoqian.png 自动生成，用于局部光影）
 js/site.js               ★ 身份、梦、愿景、工作、关于（改这里）
-js/flomo.js              ★ 手记数据（由 tools/flomo_import.py 生成）
+js/flomo.js              ★ 手记数据（当前由 flomo MCP 同步；也可用 tools/flomo_import.py）
 js/app.js                渲染 + 标签筛选 + 眼球层跟随、3D 轻摆和场景视差
 js/board.js              图片洞洞板：上传 / 替换 / 拖动排版 / 本地保存
 assets/xiaoqian.png      IP 小茜全身透明立绘（授权参考图去背）
@@ -38,8 +38,9 @@ assets/favicon.png       站点图标
 assets/leaf-sprig.svg    春叶贴纸
 assets/leaf-pattern.svg  春叶底纹
 assets/board/*.webp      洞洞板默认图（参考文件 01 / 02 里的 4 张图）
+assets/flomo/*           从 flomo 同步下来的手记配图
 assets/ops-home.png      「工作的一面」里的经营工作台预览图
-tools/flomo_import.py    flomo HTML 导出 → js/flomo.js 的同步脚本
+tools/flomo_import.py    flomo HTML 导出 → js/flomo.js 的备用同步脚本
 preview/                 页面截图
 ```
 
@@ -53,7 +54,7 @@ preview/                 页面截图
 - `vision`：愿景长句 + 关键词 + 小注
 - `work`：工作的一面（文案、链接、预览图）
 - `about`：关于我、喜欢的东西、联系方式
-- `flomo.baseTag`：公开手记使用的标签，默认「手记」
+- `flomo.baseTag`：公开手记使用的标签，目前是「札记本」
 
 品牌名「一根茜草 / YIGEN QIANCAO」出现在 `site.js`、`index.html` 和 `notes.html`
 的 `<title>`、README；IP 昵称是「小茜」。
@@ -80,45 +81,29 @@ preview/                 页面截图
 > 如果参考文件里的默认图片不是你自己的素材，正式公开前建议换成自己拍的/有授权的照片；
 > 洞洞板里的图都可以直接替换或删除。
 
-## flomo 打通（已实现 Scheme A）
+## flomo 已连接（当前公开标签 #札记本）
 
-### 方案 A：官方 HTML 导出 + 标签过滤（推荐，免费）
+网站首页的「最近的手记」和 `notes.html` 现在读的是真实 flomo 数据，不再是示例。
+2026-12-18 通过 DSH 的 flomo MCP 同步了 `#札记本` 标签下的 3 条笔记，其中 1 条带图，
+图片已存到 `assets/flomo/`。标签下目前这 3 条都是 2025-06-18 的；要更新，给新笔记打上
+`#札记本` 后让 AI 再同步一次即可。
 
-flomo 的官方 API 只支持**写入**，不支持读取；网页版可以导出 HTML（全部或按标签）。
-本项目已经在 `tools/flomo_import.py` 里做好了读取、过滤、转换和图片复制：
+- **公开范围**：`js/site.js` 的 `flomo.baseTag` 现在是 `札记本`；只有这个标签下的
+  笔记会出现在网站，其他 flomo 内容不会上传；
+- **网站是纯静态的**：不会自己实时连 flomo。新增/修改笔记后，跟 AI 说「同步一下 flomo」，
+  AI 会通过 MCP 重新拉取并更新 `js/flomo.js`，再推送上线；
+- **换公开标签**：告诉 AI 要换成哪个标签（或给想公开的笔记打上 `#札记本`），改
+  `js/site.js` 的 `flomo.baseTag` 后再同步；
+- **配图**：同步时会把笔记图片下载到 `assets/flomo/`，避免 flomo 的临时签名 URL 过期；
+  手记卡片显示缩略图，点图可以看原图；
+- **备用方案**：`tools/flomo_import.py` 仍支持官方 HTML 导出（`--tag` 默认已改为
+  `札记本`）；不能用 MCP 时可以用，图片会复制到 `assets/flomo/`，没匹配到内容时会
+  中止，不会清空已有手记。
 
-1. 在 flomo 网页版打标签（例如 `#手记`，也可以加 `#梦`、`#日常`、`#工作`）；
-2. flomo → 设置 / 账号详情 → 导出（全部）或点击标签导出 → 得到一个 `.zip`；
-3. 把 `.zip` 放进 `_flomo/` 目录（没有就新建），或者直接告诉我文件路径；
-4. 让 AI 帮你执行同步，或自己运行：
-
-```powershell
-# 让 agent 跑：它使用 DSH 自带 Python（需 lxml）
-python tools/flomo_import.py --input _flomo/你的导出.zip --tag 手记
-```
-
-5. 刷新 `notes.html` 检查；发布时再 `git add / commit / push`。
-
-规则与细节：
-
-- 默认只同步包含 `#手记` 或 `#手记/子标签` 的 memo；其他笔记不会出现；
-- 如果导出时已经按标签筛选过，可以加 `--all`；
-- 图片会复制到 `assets/flomo/`，并写入 `js/flomo.js` 的 `images` 字段；
-- 没匹配到任何笔记时会**中止**，不会清空现有手记；用 `--allow-empty` 可覆盖；
-- `--dry-run` 只统计，不写文件、不复制图片；
-- 当前 `js/flomo.js` 是示例数据（`"demo": true`），手记页会显示「示例手记」；
-  真正同步一次之后会变成 `"demo": false` 并显示更新日期。
-
-> 注意：flomo 的导出只包含「你当前能看到的」内容；数据多时导出需要等待，别关闭页面。
+> 官方 API 仍只支持写入，不能直接从浏览器读；现在的「串联」是 AI 通过插件读取后
+> 写入网站静态数据的一层同步。MCP 需要 flomo MAX 和令牌，目前已经配置好。
 > 官方帮助：[存储与导出](https://help.flomoapp.com/basic/storage.html) ·
 > [API & URL Scheme（只有写入）](https://help.flomoapp.com/advance/api.html)
-
-### 方案 B：flomo 官方 MCP（可选，需要 flomo MAX）
-
-flomo 的 MCP 连接可以搜索/读取旧笔记，但需要 MAX 会员和个人令牌（或 OAuth）。
-如果你有 MAX，我可以在 DSH 里接上 MCP，并把「每周/每天拉取 #手记 → 更新
-`js/flomo.js` → 推送」做成定时流程；需要你在 flomo 里生成令牌并授权。
-目前还没有接，先用方案 A 即可。
 
 ## 设计说明
 
@@ -162,8 +147,8 @@ flomo 的 MCP 连接可以搜索/读取旧笔记，但需要 MAX 会员和个人
 - 你的真实名字（当前「你的名字」还是占位）
 - 真实的梦想清单与愿景文案
 - 你的小红书 / 微信 / 邮箱等联系方式
-- flomo 公开标签（当前默认 `#手记`）以及你的导出文件
-- 是否要用 flomo MAX 的 MCP 做自动同步
+- flomo 公开标签目前是 `#札记本`；以后若想改公开范围告诉我
+- 是否要把 flomo 同步做成定时任务（目前是每次让 AI 手动同步）
 - 如果以后想让头部、头发、身体像 Live2D 一样分层摆动，是否有分层原图（PSD / 分层文件）
 - 洞洞板现在是本机浏览器保存；是否要接线上存储，让所有访客看到你上传/排好的图片
 - 参考文件里的默认图片是否已有授权，或者要换成自己的照片

@@ -94,6 +94,6 @@ window.SILVER = {
   },
 
   flomo: {
-    baseTag: "手记"
+    baseTag: "札记本"
   }
 };

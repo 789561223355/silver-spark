@@ -1103,6 +1103,7 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  align-items: start;
 }
 
 .notes-feed {
@@ -1202,11 +1203,44 @@ button {
   margin: 0 0 14px;
 }
 
+.note-image-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1.5px solid var(--outline);
+  border-radius: 14px;
+  background: var(--paper);
+  cursor: zoom-in;
+}
+
+.note-image-link::after {
+  content: "查看原图 ↗";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  padding: 3px 8px;
+  border: 1.5px solid var(--outline);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--outline);
+  font-family: var(--font-round);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
 .note-images img {
   display: block;
   width: 100%;
-  border: 1.5px solid var(--outline);
-  border-radius: 14px;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.25s ease;
+}
+
+.note-image-link:hover img {
+  transform: scale(1.02);
 }
 
 /* ---------- 手记页 ---------- */

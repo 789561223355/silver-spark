@@ -4,7 +4,7 @@
 
 用法示例：
   python tools/flomo_import.py --input _flomo/你的导出.zip
-  python tools/flomo_import.py --input _flomo/导出.html --tag 手记
+  python tools/flomo_import.py --input _flomo/导出.html --tag 札记本
   python tools/flomo_import.py --input _flomo/按标签导出.zip --all
 
 规则：
@@ -308,7 +308,7 @@ def write_output(posts, tag, out_path: Path, updated_at: str):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="flomo 标签同步 → js/flomo.js")
     parser.add_argument("-i", "--input", help="flomo 导出的 .zip 或 .html 路径")
-    parser.add_argument("-t", "--tag", default="手记", help="公开标签，默认：手记")
+    parser.add_argument("-t", "--tag", default="札记本", help="公开标签，默认：札记本")
     parser.add_argument("-o", "--out", default=str(DEFAULT_OUT), help="输出 js 文件路径")
     parser.add_argument("--limit", type=int, default=200, help="最多保留多少条，默认 200")
     parser.add_argument(
