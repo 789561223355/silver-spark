@@ -1,15 +1,15 @@
 /* ============================================================
-   银闪闪 · SILVER SPARK
+   一根茜草 · YIGEN QIANCAO
    个人 IP 小宇宙
-   方向：镭射银箔 × 俏皮手账 × 童话感
+   方向：镭射银 × 粉彩 × 春日新绿 × 俏皮手账
    ============================================================ */
 
 :root {
-  --bg: #f7f3ff;
-  --paper: #fffdf8;
-  --ink: #2b2440;
-  --ink-2: #5f5678;
-  --ink-3: #8d83a8;
+  --bg: #f4fbf1;
+  --paper: #fffdf7;
+  --ink: #23332a;
+  --ink-2: #55685b;
+  --ink-3: #84968a;
 
   --pink: #ff92c8;
   --pink-soft: #ffe2f1;
@@ -22,8 +22,12 @@
   --mint-soft: #defff4;
   --butter: #ffe58f;
   --butter-soft: #fff5ce;
+  --leaf: #8fc46f;
+  --leaf-soft: #e3f6d5;
+  --leaf-strong: #3e7f49;
+  --leaf-bright: #c9ef9a;
 
-  --outline: #2b2440;
+  --outline: #23332a;
   --shadow: 4px 4px 0 var(--outline);
   --shadow-lg: 7px 7px 0 var(--outline);
 
@@ -35,20 +39,24 @@
   --maxw: 1120px;
   --holo: linear-gradient(
     115deg,
-    #cbd7ff 0%,
-    #f8d5ff 18%,
-    #c8fff1 38%,
-    #fff0b6 58%,
-    #e3d5ff 78%,
-    #c5e6ff 100%
+    #cfe8d3 0%,
+    #e4ddff 14%,
+    #ffd7f1 28%,
+    #d9f6c4 43%,
+    #ffffff 55%,
+    #cfe5ff 67%,
+    #fff0b6 80%,
+    #c6f5eb 92%,
+    #d6f1c6 100%
   );
   --holo-text: linear-gradient(
     100deg,
-    #6b57ff 0%,
-    #e25fb2 25%,
-    #f28a53 50%,
-    #18b5a8 75%,
-    #6d7cff 100%
+    #3e7f49 0%,
+    #4f6dff 20%,
+    #d34b9f 39%,
+    #e2733d 56%,
+    #149f8c 74%,
+    #6fae3f 100%
   );
 }
 
@@ -72,31 +80,35 @@ body {
   overflow-x: hidden;
   background-color: var(--bg);
   background-image:
+    url("../assets/leaf-pattern.svg"),
     radial-gradient(46% 36% at 4% 6%, #ffd8f1 0%, transparent 72%),
-    radial-gradient(36% 30% at 98% 10%, #d8f8ff 0%, transparent 72%),
-    radial-gradient(42% 36% at 84% 78%, #e7dcff 0%, transparent 74%),
-    radial-gradient(34% 30% at 10% 90%, #fff1c4 0%, transparent 72%),
+    radial-gradient(38% 32% at 96% 10%, #d6f4c4 0%, transparent 72%),
+    radial-gradient(42% 36% at 86% 78%, #d8f6ff 0%, transparent 74%),
+    radial-gradient(34% 30% at 8% 90%, #fff1c4 0%, transparent 72%),
+    radial-gradient(40% 34% at 46% 98%, #e7dcff 0%, transparent 74%),
     radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(198, 177, 255, 0.5) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(92, 160, 95, 0.38) 1px, transparent 1.6px),
     linear-gradient(
       115deg,
       rgba(255, 255, 255, 0) 10%,
-      rgba(255, 255, 255, 0.5) 26%,
-      rgba(203, 216, 255, 0.25) 36%,
-      rgba(255, 255, 255, 0) 50%,
-      rgba(255, 222, 250, 0.22) 63%,
-      rgba(255, 255, 255, 0.4) 73%,
+      rgba(255, 255, 255, 0.5) 25%,
+      rgba(199, 230, 196, 0.28) 35%,
+      rgba(255, 255, 255, 0) 49%,
+      rgba(255, 222, 250, 0.22) 62%,
+      rgba(213, 244, 198, 0.28) 73%,
       rgba(255, 255, 255, 0) 88%
     ),
-    linear-gradient(140deg, #fbf7ff 0%, #f2f7ff 48%, #fff8fb 100%);
+    linear-gradient(140deg, #f9fff5 0%, #f2fbff 45%, #fff8fb 100%);
   background-size:
-    auto, auto, auto, auto,
+    auto,
+    auto, auto, auto, auto, auto,
     56px 56px,
     88px 88px,
     auto,
     auto;
   background-position:
-    0 0, 0 0, 0 0, 0 0,
+    0 0,
+    0 0, 0 0, 0 0, 0 0, 0 0,
     0 0,
     22px 30px,
     0 0,
@@ -120,12 +132,12 @@ button {
 }
 
 ::selection {
-  background: #ffd1ee;
+  background: #dff3c9;
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid #6b57ff;
+  outline: 3px solid #3e7f49;
   outline-offset: 3px;
   border-radius: 10px;
 }
@@ -157,9 +169,9 @@ button {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(251, 247, 255, 0.8);
+  background: rgba(247, 255, 247, 0.82);
   backdrop-filter: blur(16px);
-  border-bottom: 1.5px dashed rgba(43, 36, 64, 0.16);
+  border-bottom: 1.5px dashed rgba(35, 51, 42, 0.16);
 }
 
 .site-header::before {
@@ -244,7 +256,7 @@ button {
 
 .nav a.active {
   color: var(--ink);
-  background: var(--butter-soft);
+  background: var(--leaf-soft);
   border-color: var(--outline);
   box-shadow: 2px 2px 0 var(--outline);
 }
@@ -258,7 +270,7 @@ button {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  box-shadow: 3px 3px 0 rgba(43, 36, 64, 0.22);
+  box-shadow: 3px 3px 0 rgba(35, 51, 42, 0.22);
 }
 
 .nav .nav-work:hover {
@@ -286,7 +298,7 @@ button {
 }
 
 .sticker-spark {
-  color: var(--pink-strong);
+  color: var(--leaf-strong);
 }
 
 .btn {
@@ -333,7 +345,7 @@ button {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: #6b57ff;
+  color: #3e7f49;
   animation: holoShift 8s linear infinite;
 }
 
@@ -352,7 +364,7 @@ button {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.15em;
-  color: var(--ink-2);
+  color: var(--leaf-strong);
 }
 
 .section-head h2 {
@@ -375,7 +387,7 @@ button {
   padding: 1px 8px;
   border: 1.5px solid var(--outline);
   border-radius: 999px;
-  background: var(--pink-soft);
+  background: var(--leaf-soft);
   font-family: var(--font-round);
   font-size: 0.82em;
   font-weight: 600;
@@ -389,7 +401,7 @@ button {
 .empty {
   grid-column: 1 / -1;
   padding: 34px 20px;
-  border: 2px dashed rgba(43, 36, 64, 0.25);
+  border: 2px dashed rgba(35, 51, 42, 0.25);
   border-radius: 20px;
   background: rgba(255, 253, 248, 0.65);
   color: var(--ink-2);
@@ -424,6 +436,11 @@ button {
   --tone-strong: #735bd6;
   --tone-tape: #d7c5ff;
 }
+.tone-leaf {
+  --tone-soft: var(--leaf-soft);
+  --tone-strong: var(--leaf-strong);
+  --tone-tape: #c8ec9d;
+}
 
 /* ---------- 首页 Hero ---------- */
 
@@ -443,7 +460,7 @@ button {
 }
 
 .hero-sticker {
-  background: linear-gradient(100deg, #fff7d6, #ffe4f4 55%, #e5f4ff);
+  background: linear-gradient(100deg, #f4ffd8, #ffe4f4 42%, #e0f8e7 75%, #e5f4ff);
 }
 
 .hero h1 {
@@ -515,13 +532,14 @@ button {
   background: conic-gradient(
     from 0deg,
     #ffd1f2,
-    #ffffff 12%,
-    #d7e3ff 25%,
-    #c4fff0 40%,
-    #ffffff 50%,
-    #fff0b5 60%,
-    #e6d4ff 75%,
-    #ffffff 88%,
+    #ffffff 10%,
+    #d9efff 22%,
+    #c9f2c7 34%,
+    #ffffff 45%,
+    #fff0b5 56%,
+    #e0f2c4 68%,
+    #e6d4ff 80%,
+    #ffffff 90%,
     #ffd1f2
   );
   filter: blur(22px);
@@ -537,22 +555,63 @@ button {
 .mascot-wrap {
   position: relative;
   z-index: 1;
-  width: min(92%, 440px);
+  width: min(82%, 365px);
   animation: floaty 6.5s ease-in-out infinite;
-  filter: drop-shadow(8px 10px 0 rgba(43, 36, 64, 0.09));
+  filter: drop-shadow(9px 13px 0 rgba(35, 51, 42, 0.16));
 }
 
-.mascot-svg {
+.mascot-stage {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mascot-img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 7.5s infinite;
+.eye-glint {
+  position: absolute;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(circle at 36% 32%, #ffffff 0%, #ebffd5 48%, #ffffff 100%);
+  clip-path: polygon(
+    50% 0,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0 50%,
+    39% 39%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  animation: glintPulse 3.6s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.glint-left {
+  left: 34.7%;
+  top: 42.3%;
+  margin-left: -7.5px;
+  margin-top: -7.5px;
+}
+
+.glint-right {
+  left: 68.2%;
+  top: 42%;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  margin-top: -6.5px;
 }
 
 .float-sticker {
@@ -585,9 +644,47 @@ button {
 
 .fs-3 {
   top: 50%;
-  right: -4%;
+  right: 0;
   transform: rotate(-5deg);
-  background: var(--sky-soft);
+  background: var(--leaf-soft);
+}
+
+.sprig {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 90%;
+  animation: sway 8s ease-in-out infinite alternate;
+}
+
+.sprig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 5px 0 rgba(35, 51, 42, 0.11));
+}
+
+.sprig-a {
+  width: clamp(72px, 9vw, 112px);
+  top: -1%;
+  right: 0;
+  --rot: 13deg;
+}
+
+.sprig-b {
+  width: clamp(60px, 8vw, 96px);
+  bottom: 2%;
+  left: 0;
+  --rot: -19deg;
+  animation-delay: -3.2s;
+}
+
+.sprig-notes {
+  width: 92px;
+  top: -2%;
+  left: -3%;
+  --rot: -14deg;
 }
 
 .ip-tag {
@@ -650,7 +747,7 @@ button {
   left: 0;
   width: 15px;
   height: 15px;
-  background: var(--pink);
+  background: var(--leaf);
   transform: rotate(-10deg);
 }
 
@@ -699,7 +796,7 @@ button {
   left: 50%;
   width: 70px;
   height: 18px;
-  border: 1px solid rgba(43, 36, 64, 0.12);
+  border: 1px solid rgba(35, 51, 42, 0.12);
   border-radius: 2px;
   background: var(--tone-tape, #ffd7ef);
   opacity: 0.9;
@@ -789,7 +886,7 @@ button {
   color: #fff;
   font-size: 28px;
   line-height: 1;
-  text-shadow: 2px 2px 0 rgba(43, 36, 64, 0.25);
+  text-shadow: 2px 2px 0 rgba(35, 51, 42, 0.25);
 }
 
 .mirror-card blockquote {
@@ -816,7 +913,7 @@ button {
   border: 2px solid var(--outline);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
-  box-shadow: 2px 2px 0 rgba(43, 36, 64, 0.35);
+  box-shadow: 2px 2px 0 rgba(35, 51, 42, 0.35);
   font-family: var(--font-round);
   font-size: 12px;
   font-weight: 600;
@@ -981,14 +1078,14 @@ button {
   display: block;
   width: min(92%, 300px);
   animation: floaty 7s ease-in-out infinite;
-  filter: drop-shadow(6px 8px 0 rgba(43, 36, 64, 0.11));
+  filter: drop-shadow(6px 8px 0 rgba(35, 51, 42, 0.11));
 }
 
 .sync-meta {
   display: inline-block;
   margin: 0;
   padding: 7px 14px;
-  border: 1.5px dashed rgba(43, 36, 64, 0.3);
+  border: 1.5px dashed rgba(35, 51, 42, 0.3);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.62);
   font-family: var(--font-round);
@@ -1066,8 +1163,8 @@ button {
   padding: 36px 40px;
   border: 2px solid var(--outline);
   border-radius: 32px;
-  background: #17171d;
-  color: #f4f1ff;
+  background: #17231b;
+  color: #eef7eb;
   box-shadow: var(--shadow-lg);
 }
 
@@ -1102,13 +1199,13 @@ button {
   font-weight: 400;
   font-size: clamp(32px, 4vw, 46px);
   line-height: 1.1;
-  color: #fffaff;
+  color: #f8fff5;
 }
 
 .work-copy > p {
   margin: 0 0 14px;
   max-width: 34em;
-  color: #c8c2e0;
+  color: #c4d3c5;
   font-size: 14.5px;
   line-height: 1.8;
 }
@@ -1202,7 +1299,7 @@ button {
   padding: 4px 12px;
   border: 1.5px solid var(--outline);
   border-radius: 999px;
-  background: var(--lilac-soft);
+  background: var(--leaf-soft);
   font-family: var(--font-round);
   font-size: 11px;
   font-weight: 600;
@@ -1229,7 +1326,7 @@ button {
 }
 
 .contact-link:hover {
-  background: var(--pink-soft);
+  background: var(--leaf-soft);
   transform: translateY(-1px);
 }
 
@@ -1269,7 +1366,7 @@ button {
   display: block;
   width: min(160px, 72%);
   margin: 0 auto;
-  filter: drop-shadow(4px 5px 0 rgba(43, 36, 64, 0.12));
+  filter: drop-shadow(4px 5px 0 rgba(35, 51, 42, 0.12));
 }
 
 .about-sticker p {
@@ -1313,11 +1410,11 @@ button {
 }
 
 .footer-small a {
-  border-bottom: 1.5px dashed rgba(43, 36, 64, 0.35);
+  border-bottom: 1.5px dashed rgba(35, 51, 42, 0.35);
 }
 
 .footer-spark {
-  color: var(--pink-strong);
+  color: var(--leaf-strong);
 }
 
 /* ---------- 动画 ---------- */
@@ -1347,15 +1444,21 @@ button {
   }
 }
 
-@keyframes blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
+@keyframes sway {
+  from {
+    transform: rotate(var(--rot, 0deg)) translateY(0);
   }
-  94%,
-  96% {
-    transform: scaleY(0.12);
+  to {
+    transform: rotate(calc(var(--rot, 0deg) + 4deg)) translateY(-3px);
+  }
+}
+
+@keyframes glintPulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -1375,7 +1478,7 @@ button {
   }
 
   .mascot-wrap {
-    width: min(76%, 380px);
+    width: min(62%, 310px);
   }
 
   .dream-grid {
@@ -1466,7 +1569,19 @@ button {
   }
 
   .mascot-wrap {
-    width: min(80%, 310px);
+    width: min(66%, 250px);
+  }
+
+  .sprig-b {
+    display: none;
+  }
+
+  .sprig-a {
+    width: 80px;
+  }
+
+  .sprig-notes {
+    width: 70px;
   }
 
   .fs-3 {
@@ -1562,10 +1677,6 @@ button {
     min-height: 300px;
   }
 
-  .mascot-wrap {
-    width: 84%;
-  }
-
   .float-sticker {
     font-size: 10px;
     padding: 3px 9px;
@@ -1600,7 +1711,9 @@ button {
   }
 
   .mascot-wrap,
-  .notes-mascot {
+  .notes-mascot,
+  .sprig,
+  .eye-glint {
     animation: none;
   }
 }

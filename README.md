@@ -1,13 +1,15 @@
-# 银闪闪 · SILVER SPARK
+# 一根茜草 · YIGEN QIANCAO
 
 第二个站点：个人 IP 站。装我的梦、我的愿景、生活手记，以及工作的一面。
 
 - **线上地址**：https://789561223355.github.io/silver-spark/
 - **仓库**：https://github.com/789561223355/silver-spark
-- **视觉方向**：镭射银箔 × 俏皮手账 × 原创 IP「闪闪」（一只镜面球小猫）
+- **视觉方向**：镭射银 × 粉彩 × 春日新绿 × 俏皮手账
+- **IP 形象**：小茜，绿色长发、黑色猫耳兜帽、白色猫猫发饰的 Q 版少女。
+  参考图由本人提供并已获授权，直接用原图去背成透明立绘，不再重画。
 - **工作串联**：首页「工作的一面」和导航里的「工作台」都指向
-  [经营工作台](https://789561223355.github.io/ops-desk/)；`ops-desk` 页脚也已补上
-  「另一面 → 银闪闪」的回链，两边已双向串联
+  [经营工作台](https://789561223355.github.io/ops-desk/)；`ops-desk` 页脚已补回链
+  「另一面 → 一根茜草」，两边已双向串联
 - **灵感来源**：[👧🏻做个人网站用到的skills和tips！](https://xhslink.com/o/6W6DsvhzsOk)
   （参考它的方法：先定风格 → 拆图层/拆元素 → 让 IP 形象有互动）
 
@@ -24,17 +26,20 @@
 ## 目录结构
 
 ```
-index.html              首页
-notes.html              手记页
-css/style.css           全部样式（设计令牌在 :root）
-js/site.js              ★ 身份、梦、愿景、工作、关于（改这里）
-js/flomo.js             ★ 手记数据（由 tools/flomo_import.py 生成）
-js/app.js               渲染 + 标签筛选 + 眼睛跟随鼠标
-assets/mascot.svg       IP 形象「闪闪」
-assets/favicon.svg      站点图标
-assets/ops-home.png     「工作的一面」里的经营工作台预览图
-tools/flomo_import.py   flomo HTML 导出 → js/flomo.js 的同步脚本
-preview/                页面截图
+index.html               首页
+notes.html               手记页
+css/style.css            全部样式（设计令牌在 :root）
+js/site.js               ★ 身份、梦、愿景、工作、关于（改这里）
+js/flomo.js              ★ 手记数据（由 tools/flomo_import.py 生成）
+js/app.js                渲染 + 标签筛选 + 鼠标跟随（星芒 + 轻摆）
+assets/xiaoqian.png      IP 小茜全身透明立绘（授权参考图去背）
+assets/xiaoqian-head.png 头像 / 半身立绘（底部淡出，用于手记页和关于）
+assets/favicon.png       站点图标
+assets/leaf-sprig.svg    春叶贴纸
+assets/leaf-pattern.svg  春叶底纹
+assets/ops-home.png      「工作的一面」里的经营工作台预览图
+tools/flomo_import.py    flomo HTML 导出 → js/flomo.js 的同步脚本
+preview/                 页面截图
 ```
 
 ## 改内容
@@ -43,14 +48,15 @@ preview/                页面截图
 
 - `name / nickname / mascotRole`：你的名字、IP 昵称、身份
 - `heroIntro`：首屏介绍
-- `dreams`：六张愿望卡（标题、说明、状态、色卡 `pink/sky/mint/butter/lilac`）
+- `dreams`：六张愿望卡（标题、说明、状态、色卡 `pink/leaf/sky/mint/butter/lilac`）
 - `vision`：愿景长句 + 关键词 + 小注
 - `work`：工作的一面（文案、链接、预览图）
 - `about`：关于我、喜欢的东西、联系方式
 - `flomo.baseTag`：公开手记使用的标签，默认「手记」
 
-品牌名「银闪闪 / SILVER SPARK」出现在 `site.js`、`index.html` 和 `notes.html` 的 `<title>`、README。
-占位内容（「你的名字」「闪闪」「you@example.com」等）都可以替换。
+品牌名「一根茜草 / YIGEN QIANCAO」出现在 `site.js`、`index.html` 和 `notes.html`
+的 `<title>`、README；IP 昵称是「小茜」。
+占位内容（「你的名字」「you@example.com」等）都可以替换。
 
 ## flomo 打通（已实现 Scheme A）
 
@@ -94,10 +100,15 @@ flomo 的 MCP 连接可以搜索/读取旧笔记，但需要 MAX 会员和个人
 
 ## 设计说明
 
-- **IP 形象**：一只镭射镜面球小猫「闪闪」，耳朵、身体、脸、眼睛、爪子分层绘制；
-  眼睛会跟随鼠标转动（纯 SVG + JS，不依赖视频模型），手机端保持居中；
-- **镭射银**：镭射渐变文字、镜面球切面、虹彩箔片卡片、银箔胶带、星星和闪粉；
-- **俏皮手账**：粗描边、贴纸、偏移阴影、和纸胶带、手写感字体、卡片轻微倾斜；
+- **IP 形象**：小茜。使用已授权的参考图做透明去背（`assets/xiaoqian.png` 是全身立绘，
+  `assets/xiaoqian-head.png` 是底部淡出的头像/半身），保留了原图的绿色长发、猫耳兜帽、
+  白猫/小幽灵发饰、黑绿哥特洋装、白玫瑰和青苹果挂饰；
+- **鼠标跟随**：整身会随鼠标轻轻倾斜，眼睛上的星芒高光也会跟着移动。
+  原图是单张立绘，没法像旧的 SVG 小猫那样把瞳孔拆出来独立转动；漂浮、流光、
+  悬停、标签筛选等原有的页面特效都保留了；
+- **镭射银 × 春日绿**：在银箔、粉彩和镜面卡片里叠进叶绿；新增了春叶底纹、
+  春叶贴纸、绿色色卡和绿色点缀，像一片会反光的春天；
+- **俏皮手账**：粗描边、贴纸、偏移阴影、手写感字体、卡片轻微倾斜；
 - **工作串联**：首页「工作的一面」是一块深色的仪表盘窗口，和整站形成
   「可爱 vs 理性」的对照，并直接跳转到经营工作台；
 - **字体**：中文标题 `ZCOOL KuaiLe`，英文/数字 `Fredoka`，正文系统中文黑体；
@@ -113,18 +124,22 @@ flomo 的 MCP 连接可以搜索/读取旧笔记，但需要 MAX 会员和个人
 - 站点：https://789561223355.github.io/silver-spark/
 - 仓库：https://github.com/789561223355/silver-spark （public）
 - 已开启 GitHub Pages（`main` 分支 / 根目录 / HTTPS）
-- `ops-desk` 页脚已补回链「另一面 → 银闪闪」
+- `ops-desk` 页脚已补回链「另一面 → 一根茜草」
+- 新站名已改为「一根茜草」，仓库 slug 仍是 `silver-spark`；
+  如果要把网址也改成新名字，需要同时更新 `ops-desk` 的回链。
 
 ## 待替换 / 待确认
 
-- 你的真实名字、IP 昵称、头像/照片（当前「闪闪」是原创占位 IP）
+- 你的真实名字（当前「你的名字」还是占位）
 - 真实的梦想清单与愿景文案
 - 你的小红书 / 微信 / 邮箱等联系方式
-- flomo 公开标签（当前默认 `#手记`）
+- flomo 公开标签（当前默认 `#手记`）以及你的导出文件
 - 是否要用 flomo MAX 的 MCP 做自动同步
+- 如果以后想让瞳孔真正独立转动，是否有分层原图（PSD / 分层文件）
 
 ## 参考与致谢
 
+- IP 形象参考图：由本人提供并已获授权
 - 方法参考：[👧🏻做个人网站用到的skills和tips！](https://xhslink.com/o/6W6DsvhzsOk)
 - 风格与方法参考：[0代码基础也能做风格化网站？第二弹🙊](https://xhslink.com/o/84dVXhVBC0H)
 - 字体：ZCOOL KuaiLe、Fredoka（SIL OFL，通过 jsDelivr / Fontsource 加载）

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 120" role="img" aria-label="春天的新叶">
+  <defs>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5fac1"/>
+      <stop offset=".5" stop-color="#b6de8d"/>
+      <stop offset="1" stop-color="#78b263"/>
+    </linearGradient>
+    <linearGradient id="silverLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".3" stop-color="#dbe7ff"/>
+      <stop offset=".55" stop-color="#f6dcff"/>
+      <stop offset=".78" stop-color="#c6f4e6"/>
+      <stop offset="1" stop-color="#e9f5b9"/>
+    </linearGradient>
+  </defs>
+  <path d="M 10 108 C 48 98 92 70 152 18" fill="none" stroke="#23332a" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#23332a" stroke-width="6" stroke-linejoin="round">
+    <path d="M 40 82 C 16 64 19 34 48 20 C 58 48 57 68 40 82 Z" fill="url(#leafA)"/>
+    <path d="M 68 62 C 79 32 105 15 134 17 C 126 45 102 64 68 62 Z" fill="url(#leafA)"/>
+    <path d="M 98 35 C 103 13 125 4 151 8 C 143 32 121 46 98 35 Z" fill="url(#silverLeaf)"/>
+    <path d="M 112 95 C 106 82 112 64 126 52 C 141 67 141 88 128 103 C 121 98 116 96 112 95 Z" fill="url(#leafA)"/>
+  </g>
+  <g fill="none" stroke="#f8ffdf" stroke-width="3.2" stroke-linecap="round" opacity=".88">
+    <path d="M 41 78 C 38 63 41 47 48 34"/>
+    <path d="M 70 59 C 82 38 101 24 125 21"/>
+    <path d="M 101 33 C 108 21 123 12 142 11"/>
+    <path d="M 121 97 C 124 81 130 69 137 61"/>
+  </g>
+  <g transform="translate(132 79)">
+    <circle r="14" fill="url(#silverLeaf)" stroke="#23332a" stroke-width="4"/>
+    <circle cx="0" cy="-17" r="10" fill="#fffdf7" stroke="#23332a" stroke-width="4"/>
+    <circle cx="16" cy="-5" r="10" fill="#fffdf7" stroke="#23332a" stroke-width="4"/>
+    <circle cx="10" cy="14" r="10" fill="#fffdf7" stroke="#23332a" stroke-width="4"/>
+    <circle cx="-10" cy="14" r="10" fill="#fffdf7" stroke="#23332a" stroke-width="4"/>
+    <circle cx="-16" cy="-5" r="10" fill="#fffdf7" stroke="#23332a" stroke-width="4"/>
+    <circle cx="0" cy="0" r="5" fill="#ffd8ee" stroke="#23332a" stroke-width="2.5"/>
+  </g>
+</svg>

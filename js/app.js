@@ -1,8 +1,8 @@
 /* ============================================================
-   银闪闪 · 交互与渲染
+   一根茜草 · 交互与渲染
    - 首页：梦、愿景、最近手记、工作桥、关于
    - 手记页：全部手记 + 标签筛选
-   - IP 形象：眼睛跟随鼠标
+   - IP 形象：星芒跟随鼠标 + 轻摆
    ============================================================ */
 
 (function () {
@@ -77,7 +77,7 @@
       return;
     }
     grid.innerHTML = dreams.map(function (d, i) {
-      var tone = d.tone || ["pink", "sky", "mint", "butter", "lilac"][i % 5];
+      var tone = d.tone || ["pink", "leaf", "sky", "mint", "butter", "lilac"][i % 6];
       return (
         '<article class="dream-card tone-' + esc(tone) + '">' +
           '<span class="tape" aria-hidden="true"></span>' +
@@ -109,7 +109,7 @@
   /* ---------- 手记卡片 ---------- */
 
   function noteCard(post, index) {
-    var tones = ["pink", "sky", "mint", "butter", "lilac"];
+    var tones = ["pink", "leaf", "sky", "mint", "butter", "lilac"];
     var tone = tones[index % tones.length];
     var tags = tagsWithoutBase(post.tags);
     var images = Array.isArray(post.images)
@@ -229,13 +229,14 @@
     }
   }
 
-  /* ---------- IP 形象：眼睛跟随鼠标 ---------- */
+  /* ---------- IP 小茜：星芒跟随 + 轻摆 ---------- */
 
-  function initMascotEyes() {
+  function initMascotMotion() {
     var mascot = document.getElementById("mascot");
     if (!mascot) return;
-    var pupils = Array.prototype.slice.call(mascot.querySelectorAll(".pupil"));
-    if (!pupils.length) return;
+    var stage = mascot.querySelector(".mascot-stage");
+    if (!stage) return;
+    var glints = Array.prototype.slice.call(mascot.querySelectorAll(".eye-glint"));
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var target = { x: 0, y: 0 };
     var current = { x: 0, y: 0 };
@@ -243,14 +244,13 @@
     function aim(clientX, clientY) {
       var rect = mascot.getBoundingClientRect();
       var centerX = rect.left + rect.width / 2;
-      var centerY = rect.top + rect.height * 0.484;
+      var centerY = rect.top + rect.height * 0.42;
       var dx = clientX - centerX;
       var dy = clientY - centerY;
       var distance = Math.hypot(dx, dy) || 1;
-      var reach = Math.min(1, Math.hypot(dx, dy) / Math.max(200, rect.width * 0.8));
-      var max = 13;
-      target.x = (dx / distance) * max * reach;
-      target.y = (dy / distance) * max * reach;
+      var reach = Math.min(1, distance / Math.max(190, rect.width * 0.85));
+      target.x = (dx / distance) * reach;
+      target.y = (dy / distance) * reach;
     }
 
     document.addEventListener("pointermove", function (event) {
@@ -264,8 +264,14 @@
     });
 
     function paint() {
-      pupils.forEach(function (el) {
-        el.setAttribute("transform", "translate(" + current.x.toFixed(2) + " " + current.y.toFixed(2) + ")");
+      var x = current.x;
+      var y = current.y;
+      stage.style.transform =
+        "perspective(900px) rotateY(" + (x * 3.4).toFixed(2) + "deg) rotateX(" +
+        (-y * 2.7).toFixed(2) + "deg) translate3d(" +
+        (x * 4).toFixed(2) + "px, " + (y * 3).toFixed(2) + "px, 0)";
+      glints.forEach(function (el) {
+        el.style.transform = "translate3d(" + (x * 5).toFixed(2) + "px, " + (y * 3.6).toFixed(2) + "px, 0)";
       });
     }
 
@@ -292,5 +298,5 @@
   renderNotesPreview();
   renderNotesPage();
   renderAbout();
-  initMascotEyes();
+  initMascotMotion();
 })();
