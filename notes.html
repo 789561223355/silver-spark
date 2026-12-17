@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手记 · 银闪闪</title>
+  <meta name="description" content="银闪闪的手记：从 flomo 里捞出来的生活、梦想与工作碎片。">
+  <meta name="theme-color" content="#f7f3ff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/600.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="银闪闪首页">
+        <span class="logo-mark" aria-hidden="true">✦</span>
+        <span class="logo-text" data-bind="brand">银闪闪</span>
+        <span class="logo-en" data-bind="brandEn">SILVER SPARK</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html#dreams">梦</a>
+        <a href="index.html#vision">愿景</a>
+        <a href="notes.html" class="active" aria-current="page">手记</a>
+        <a href="index.html#work">工作</a>
+        <a class="nav-work" href="https://789561223355.github.io/ops-desk/" target="_blank" rel="noopener">工作台 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="notes-hero wrap">
+      <div class="notes-hero-copy">
+        <p class="sticker"><span class="sticker-spark" aria-hidden="true">✦</span> FLOMO NOTES</p>
+        <h1>手记<span class="holo-text">。</span></h1>
+        <p class="lead">从 flomo 里捞出来的小碎片。<br>打上 <span class="inline-tag">#<span data-bind="flomo.baseTag">手记</span></span> 标签的笔记，会出现在这里。</p>
+        <p class="sync-meta" id="sync-meta">示例手记 · 连接 flomo 后会自动更新</p>
+      </div>
+      <div class="notes-hero-art" aria-hidden="true">
+        <div class="halo small"></div>
+        <img class="notes-mascot" src="assets/mascot.svg" alt="">
+      </div>
+    </section>
+
+    <section class="section notes-section">
+      <div class="wrap">
+        <div class="notes-toolbar">
+          <div class="notes-filters" id="notes-filters" role="group" aria-label="按标签筛选手记"></div>
+          <p class="notes-count" id="notes-count"></p>
+        </div>
+        <div class="notes-feed" id="notes-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-line"><span class="footer-spark" aria-hidden="true">✦</span> <span data-bind="brand">银闪闪</span> · <span data-bind="brandEn">SILVER SPARK</span></p>
+      <p class="footer-line footer-small">把日子过成会反光的样子 · 另一面在 <a href="https://789561223355.github.io/ops-desk/" target="_blank" rel="noopener">经营工作台 ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/flomo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

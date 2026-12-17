@@ -1,0 +1,296 @@
+/* ============================================================
+   银闪闪 · 交互与渲染
+   - 首页：梦、愿景、最近手记、工作桥、关于
+   - 手记页：全部手记 + 标签筛选
+   - IP 形象：眼睛跟随鼠标
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  var S = window.SILVER || {};
+  var meta = window.FLOMO_META || {};
+  var baseTag = (S.flomo && S.flomo.baseTag) || meta.baseTag || "手记";
+  var allPosts = (Array.isArray(window.FLOMO_POSTS) ? window.FLOMO_POSTS : [])
+    .slice()
+    .sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function getPath(obj, path) {
+    return String(path).split(".").reduce(function (acc, key) {
+      return acc == null ? undefined : acc[key];
+    }, obj);
+  }
+
+  function formatDate(date) {
+    return String(date || "").replace(/-/g, ".");
+  }
+
+  function tagsWithoutBase(tags) {
+    return (Array.isArray(tags) ? tags : []).filter(function (tag) {
+      return tag !== baseTag;
+    });
+  }
+
+  /* ---------- 文本绑定 ---------- */
+
+  function bindContent() {
+    document.querySelectorAll("[data-bind]").forEach(function (el) {
+      var value = getPath(S, el.dataset.bind);
+      if (value !== undefined && value !== null) el.textContent = String(value);
+    });
+    document.querySelectorAll("[data-bind-href]").forEach(function (el) {
+      var value = getPath(S, el.dataset.bindHref);
+      if (value) el.setAttribute("href", value);
+    });
+    document.querySelectorAll("[data-bind-src]").forEach(function (el) {
+      var value = getPath(S, el.dataset.bindSrc);
+      if (value) el.setAttribute("src", value);
+    });
+  }
+
+  /* ---------- 首页：数字小读数 ---------- */
+
+  function renderFacts() {
+    var el = document.getElementById("hero-facts");
+    if (!el || !Array.isArray(S.facts)) return;
+    el.innerHTML = S.facts.map(function (f) {
+      return '<div class="fact"><span class="fact-label">' + esc(f.label) + '</span><span class="fact-value">' + esc(f.value) + '</span></div>';
+    }).join("");
+  }
+
+  /* ---------- 首页：我的梦 ---------- */
+
+  function renderDreams() {
+    var grid = document.getElementById("dream-grid");
+    if (!grid) return;
+    var dreams = Array.isArray(S.dreams) ? S.dreams : [];
+    if (!dreams.length) {
+      grid.innerHTML = '<p class="empty">愿望清单还空着，先留一个位置给未来。</p>';
+      return;
+    }
+    grid.innerHTML = dreams.map(function (d, i) {
+      var tone = d.tone || ["pink", "sky", "mint", "butter", "lilac"][i % 5];
+      return (
+        '<article class="dream-card tone-' + esc(tone) + '">' +
+          '<span class="tape" aria-hidden="true"></span>' +
+          '<span class="dream-status">' + esc(d.status || "愿望") + '</span>' +
+          '<h3>' + esc(d.title || "") + '</h3>' +
+          '<p>' + esc(d.note || "") + '</p>' +
+          '<span class="dream-star" aria-hidden="true">✦</span>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  /* ---------- 首页：愿景 ---------- */
+
+  function renderVision() {
+    var vision = S.vision || {};
+    var quote = document.getElementById("vision-quote");
+    if (quote) quote.innerHTML = esc(vision.quote || "").replace(/\n/g, "<br>");
+    var keywords = document.getElementById("vision-keywords");
+    if (keywords && Array.isArray(vision.keywords)) {
+      keywords.innerHTML = vision.keywords.map(function (k) {
+        return '<span class="keyword">' + esc(k) + '</span>';
+      }).join("");
+    }
+    var foot = document.getElementById("vision-foot");
+    if (foot && vision.foot) foot.textContent = vision.foot;
+  }
+
+  /* ---------- 手记卡片 ---------- */
+
+  function noteCard(post, index) {
+    var tones = ["pink", "sky", "mint", "butter", "lilac"];
+    var tone = tones[index % tones.length];
+    var tags = tagsWithoutBase(post.tags);
+    var images = Array.isArray(post.images)
+      ? '<div class="note-images">' + post.images.map(function (src) {
+          return '<img src="' + esc(src) + '" alt="" loading="lazy" />';
+        }).join("") + '</div>'
+      : "";
+    return (
+      '<article class="note-card tone-' + tone + '">' +
+        '<div class="note-top">' +
+          '<span class="note-date">' + esc(formatDate(post.date)) + '</span>' +
+          '<span class="note-stamp">FLOMO</span>' +
+        '</div>' +
+        images +
+        '<p class="note-text">' + esc(post.text || "").replace(/\n/g, "<br>") + '</p>' +
+        '<div class="note-tags">' +
+          tags.map(function (tag) {
+            return '<span class="note-tag">#' + esc(tag) + '</span>';
+          }).join("") +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  /* ---------- 首页：最近手记 ---------- */
+
+  function renderNotesPreview() {
+    var preview = document.getElementById("notes-preview");
+    if (!preview) return;
+    preview.innerHTML = allPosts.length
+      ? allPosts.slice(0, 3).map(noteCard).join("")
+      : '<p class="empty">还没有手记。去 flomo 打上 #' + esc(baseTag) + ' 标签吧。</p>';
+  }
+
+  /* ---------- 手记页：筛选与列表 ---------- */
+
+  function renderNotesPage() {
+    var feed = document.getElementById("notes-feed");
+    if (!feed) return;
+    var filtersEl = document.getElementById("notes-filters");
+    var countEl = document.getElementById("notes-count");
+    var syncMeta = document.getElementById("sync-meta");
+    var activeTag = "全部";
+
+    var counts = new Map();
+    allPosts.forEach(function (post) {
+      tagsWithoutBase(post.tags).forEach(function (tag) {
+        counts.set(tag, (counts.get(tag) || 0) + 1);
+      });
+    });
+    var tags = Array.from(counts.keys()).sort(function (a, b) {
+      return counts.get(b) - counts.get(a) || a.localeCompare(b, "zh");
+    });
+
+    function drawFilters() {
+      if (!filtersEl) return;
+      var buttons = ["全部"].concat(tags);
+      filtersEl.innerHTML = buttons.map(function (tag) {
+        var active = tag === activeTag;
+        var count = tag === "全部" ? allPosts.length : counts.get(tag) || 0;
+        return (
+          '<button type="button" class="filter-btn' + (active ? " active" : "") + '" ' +
+          'data-tag="' + esc(tag) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+          (tag === "全部" ? "全部" : "#" + esc(tag)) +
+          '<span class="filter-count">' + count + '</span>' +
+          '</button>'
+        );
+      }).join("");
+      filtersEl.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeTag = btn.dataset.tag;
+          drawFilters();
+          drawFeed();
+        });
+      });
+    }
+
+    function drawFeed() {
+      var list = allPosts.filter(function (post) {
+        return activeTag === "全部" || tagsWithoutBase(post.tags).indexOf(activeTag) !== -1;
+      });
+      feed.innerHTML = list.length
+        ? list.map(noteCard).join("")
+        : '<p class="empty">这个标签下还没有手记。</p>';
+      if (countEl) countEl.textContent = list.length + " / " + allPosts.length + " 篇";
+    }
+
+    if (syncMeta) {
+      if (meta.demo) {
+        syncMeta.textContent = "示例手记 · 连接 flomo 后会自动更新";
+      } else {
+        syncMeta.textContent = "来自 flomo" + (meta.updatedAt ? " · 更新于 " + formatDate(meta.updatedAt) : "");
+      }
+    }
+
+    drawFilters();
+    drawFeed();
+  }
+
+  /* ---------- 关于我：喜欢的东西 + 联系方式 ---------- */
+
+  function renderAbout() {
+    var loves = document.getElementById("loves");
+    if (loves && Array.isArray(S.about && S.about.loves)) {
+      loves.innerHTML = S.about.loves.map(function (x) {
+        return '<span class="love-chip">' + esc(x) + '</span>';
+      }).join("");
+    }
+    var linksEl = document.getElementById("contact-links");
+    if (linksEl && Array.isArray(S.about && S.about.links)) {
+      linksEl.innerHTML = S.about.links.map(function (link) {
+        var inner = '<span class="contact-label">' + esc(link.label || "") + '</span><span class="contact-value">' + esc(link.value || "") + '</span>';
+        return link.url
+          ? '<a class="contact-link" href="' + esc(link.url) + '">' + inner + '</a>'
+          : '<span class="contact-link is-static">' + inner + '</span>';
+      }).join("");
+    }
+  }
+
+  /* ---------- IP 形象：眼睛跟随鼠标 ---------- */
+
+  function initMascotEyes() {
+    var mascot = document.getElementById("mascot");
+    if (!mascot) return;
+    var pupils = Array.prototype.slice.call(mascot.querySelectorAll(".pupil"));
+    if (!pupils.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var target = { x: 0, y: 0 };
+    var current = { x: 0, y: 0 };
+
+    function aim(clientX, clientY) {
+      var rect = mascot.getBoundingClientRect();
+      var centerX = rect.left + rect.width / 2;
+      var centerY = rect.top + rect.height * 0.484;
+      var dx = clientX - centerX;
+      var dy = clientY - centerY;
+      var distance = Math.hypot(dx, dy) || 1;
+      var reach = Math.min(1, Math.hypot(dx, dy) / Math.max(200, rect.width * 0.8));
+      var max = 13;
+      target.x = (dx / distance) * max * reach;
+      target.y = (dy / distance) * max * reach;
+    }
+
+    document.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      aim(event.clientX, event.clientY);
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", function () {
+      target.x = 0;
+      target.y = 0;
+    });
+
+    function paint() {
+      pupils.forEach(function (el) {
+        el.setAttribute("transform", "translate(" + current.x.toFixed(2) + " " + current.y.toFixed(2) + ")");
+      });
+    }
+
+    if (reduce) {
+      paint();
+      return;
+    }
+
+    function loop() {
+      current.x += (target.x - current.x) * 0.12;
+      current.y += (target.y - current.y) * 0.12;
+      paint();
+      window.requestAnimationFrame(loop);
+    }
+    window.requestAnimationFrame(loop);
+  }
+
+  /* ---------- 启动 ---------- */
+
+  bindContent();
+  renderFacts();
+  renderDreams();
+  renderVision();
+  renderNotesPreview();
+  renderNotesPage();
+  renderAbout();
+  initMascotEyes();
+})();

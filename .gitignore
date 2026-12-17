@@ -1,0 +1,13 @@
+# Local flomo exports can contain private notes
+_flomo/
+
+# Python caches for tools
+__pycache__/
+*.pyc
+
+# Local DSH state
+.dsh/
+
+# OS junk
+.DS_Store
+Thumbs.db
