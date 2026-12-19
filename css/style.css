@@ -452,6 +452,95 @@ button {
   font-size: 15px;
 }
 
+.vision-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.vision-head-copy {
+  min-width: 0;
+}
+
+.vision-head-copy h2 {
+  text-decoration: underline wavy var(--pink);
+  text-decoration-thickness: clamp(2px, 0.05em, 3px);
+  text-underline-offset: 0.22em;
+}
+
+.vision-guide {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 148px;
+  margin-bottom: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transform: rotate(2.4deg);
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vision-guide:focus-visible {
+  outline: 3px solid var(--leaf-strong);
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+.guide-bubble {
+  position: relative;
+  z-index: 2;
+  padding: 8px 13px;
+  border: 2px solid var(--outline);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 3px 4px 0 var(--outline);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.guide-bubble::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: var(--paper);
+  border-right: 2px solid var(--outline);
+  border-bottom: 2px solid var(--outline);
+  transform: rotate(45deg);
+}
+
+.guide-head {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin-top: 3px;
+  filter: drop-shadow(4px 6px 0 rgba(35, 51, 42, 0.16));
+  transition: scale 0.18s ease, rotate 0.18s ease;
+}
+
+.vision-guide:hover .guide-head {
+  rotate: -2deg;
+  scale: 1.04;
+}
+
+.guide-bubble.is-talking {
+  animation: guideTalk 0.45s ease;
+}
+
 .inline-tag {
   display: inline-block;
   padding: 1px 8px;
@@ -784,7 +873,13 @@ button {
   font-size: 12px;
   font-weight: 600;
   box-shadow: 3px 3px 0 var(--outline);
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  translate: calc(var(--drag-x, 0px) + var(--par-x, 0px))
+    calc(var(--drag-y, 0px) + var(--par-y, 0px));
+  transition: scale 0.18s ease, box-shadow 0.18s ease;
 }
 
 .fs-1 {
@@ -806,6 +901,55 @@ button {
   right: 0;
   transform: rotate(-5deg);
   background: var(--leaf-soft);
+}
+
+.float-flower {
+  position: absolute;
+  z-index: 2;
+  width: clamp(64px, 8vw, 92px);
+  transform: rotate(-11deg);
+  transform-origin: 50% 50%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  translate: calc(var(--drag-x, 0px) + var(--par-x, 0px))
+    calc(var(--drag-y, 0px) + var(--par-y, 0px));
+  transition: scale 0.18s ease;
+}
+
+.float-flower img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(4px 6px 0 rgba(35, 51, 42, 0.14));
+}
+
+.hero-flower {
+  top: 38%;
+  left: -1%;
+}
+
+.float-sticker:hover,
+.float-flower:hover {
+  scale: 1.06;
+}
+
+.float-sticker.is-dragging,
+.float-flower.is-dragging {
+  z-index: 5;
+  cursor: grabbing;
+  scale: 1.1;
+}
+
+.float-sticker.is-dragging {
+  box-shadow: 6px 8px 0 var(--outline);
+}
+
+.float-sticker.is-popping,
+.float-flower.is-popping {
+  animation: stickerPop 0.45s ease;
 }
 
 .sprig {
@@ -1010,14 +1154,52 @@ button {
 /* ---------- 愿景板（合并原 01 我的梦 / 02 愿景） ---------- */
 
 .vision-groups {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   align-items: start;
 }
 
+.vision-groups::before,
+.vision-groups::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: clamp(180px, 24vw, 330px);
+  aspect-ratio: 1;
+  border-radius: 57% 43% 62% 38% / 46% 56% 44% 54%;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.vision-groups::before {
+  top: -30px;
+  left: -40px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 224, 243, 0.95),
+    rgba(255, 246, 197, 0.55) 55%,
+    transparent 74%
+  );
+  transform: rotate(-12deg);
+}
+
+.vision-groups::after {
+  right: 20px;
+  bottom: -30px;
+  background: radial-gradient(
+    circle at 65% 30%,
+    rgba(212, 255, 191, 0.95),
+    rgba(191, 226, 255, 0.55) 58%,
+    transparent 78%
+  );
+  transform: rotate(18deg);
+}
+
 .vision-card {
   position: relative;
+  z-index: 1;
   padding: 24px 24px 22px;
   border: 2px solid var(--outline);
   border-radius: 24px;
@@ -1097,6 +1279,9 @@ button {
   font-weight: 400;
   font-size: 22px;
   line-height: 1.38;
+  text-decoration: underline wavy var(--tone-strong, var(--pink-strong));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 
 .vision-subtitle {
@@ -2002,6 +2187,35 @@ button {
 
 /* ---------- 动画 ---------- */
 
+@keyframes guideTalk {
+  0% {
+    scale: 1;
+  }
+  40% {
+    scale: 1.08;
+    rotate: 1.5deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes stickerPop {
+  0% {
+    scale: 1;
+  }
+  38% {
+    scale: 1.17;
+  }
+  68% {
+    scale: 0.96;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
 @keyframes holoShift {
   0% {
     background-position: 0% 50%;
@@ -2165,6 +2379,26 @@ button {
 
   .holo-title {
     filter: drop-shadow(2px 3px 0 rgba(35, 51, 42, 0.16));
+  }
+
+  .vision-guide {
+    display: none;
+  }
+
+  .vision-head {
+    display: block;
+  }
+
+  .hero-flower {
+    top: 34%;
+    left: 0;
+    width: 60px;
+  }
+
+  .vision-groups::before,
+  .vision-groups::after {
+    width: 160px;
+    opacity: 0.28;
   }
 
   .mascot-wrap {

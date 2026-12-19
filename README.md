@@ -30,12 +30,13 @@ css/style.css            全部样式（设计令牌在 :root）
 css/mascot-mask.css      小茜剪影遮罩（由 xiaoqian.png 自动生成，用于局部光影）
 js/site.js               ★ 身份、愿景、工作、关于（改这里）
 js/flomo.js              ★ 手记数据（当前由 flomo MCP 同步；也可用 tools/flomo_import.py）
-js/app.js                渲染 + 标签筛选 + 眼球层跟随、3D 轻摆和场景视差
+js/app.js                渲染 + 标签筛选 + 眼球层跟随、3D 轻摆、场景视差、可拖贴纸和引导气泡
 js/board.js              愿景板图片洞洞板：上传 / 替换 / 拖动排版 / 本地保存
 assets/xiaoqian.png      IP 小茜全身透明立绘（授权参考图去背）
 assets/xiaoqian-head.png 头像 / 半身立绘（底部淡出，用于手记页和关于）
 assets/favicon.png       站点图标
 assets/leaf-sprig.svg    春叶贴纸
+assets/flower-sticker.svg 手绘小花贴纸
 assets/leaf-pattern.svg  春叶底纹
 assets/board/*.webp      洞洞板默认图（参考文件 01 / 02 里的 4 张图）
 assets/flomo/*           从 flomo 同步下来的手记配图
@@ -126,6 +127,11 @@ preview/                 页面截图
 - **镭射银 × 春日绿**：在银箔、粉彩和镜面卡片里叠进叶绿；新增了春叶底纹、
   春叶贴纸、绿色色卡和绿色点缀，像一片会反光的春天；
 - **俏皮手账**：粗描边、贴纸、偏移阴影、手写感字体、卡片轻微倾斜；
+- **Framer Gallery 风格借鉴**：参考 Akshat Portfolio 的可玩贴纸、Cactus District 的花朵/团块和奶油绿粉配色、Taliahhh 的剪贴本质感、Lauri Math School 的粉彩卡片和手绘线、Healing Hearts 的粉彩 + 定制插画、Josh Birch 的“角色当主角”，在原有骨架上加了：
+  - 首屏贴纸可以拖动、点一下会弹；花朵贴纸同样可以玩；
+  - 愿景板旁多了一个小茜引导气泡，点一下会换一句话；
+  - 愿景标题和四组卡片标题加了手绘波浪线，卡片后面加了粉彩团块，首屏加了手绘小花；
+  - 新资产是 `assets/flower-sticker.svg`，其他仍是原来的镭射、粉彩和春叶体系；
 - **洞洞板**：合并后的愿景板有一块带孔点底纹的图片板，照片用纸胶带贴在板上；
   支持上传、替换、删除、拖动/方向键排版，样式沿用整站的银箔粉彩与粗描边卡片；
 - **工作串联**：首页「工作的一面」是一块深色的仪表盘窗口，和整站形成
@@ -161,6 +167,7 @@ preview/                 页面截图
 
 - IP 形象参考图：由本人提供并已获授权
 - 洞洞板默认图片：来自本人提供的参考文件《愿景板 · 蓝图》的 01 / 02 图片
+- Framer Gallery 风格参考：[Akshat Portfolio](https://www.framer.com/community/gallery/akshat-portfolio/)、[Cactus District](https://www.framer.com/community/gallery/cactus-district/)、[Taliahhh](https://www.framer.com/community/gallery/taliahhh/)、[Lauri Math School](https://www.framer.com/community/gallery/lauri-math-school/)、[Josh Birch Design](https://www.framer.com/community/gallery/josh-birch-design/)、[Healing Hearts](https://www.framer.com/community/gallery/healing-hearts/)
 - 方法参考：[👧🏻做个人网站用到的skills和tips！](https://xhslink.com/o/6W6DsvhzsOk)
 - 风格与方法参考：[0代码基础也能做风格化网站？第二弹🙊](https://xhslink.com/o/84dVXhVBC0H)
 - 字体：ZCOOL KuaiLe、Fredoka（SIL OFL，通过 jsDelivr / Fontsource 加载）

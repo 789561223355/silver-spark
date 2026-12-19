@@ -238,7 +238,7 @@
     var heroArt = mascot.closest(".hero-art");
     var halo = heroArt ? heroArt.querySelector(".halo") : null;
     var ground = heroArt ? heroArt.querySelector(".mascot-ground") : null;
-    var floatStickers = heroArt ? Array.prototype.slice.call(heroArt.querySelectorAll(".float-sticker")) : [];
+    var floatItems = heroArt ? Array.prototype.slice.call(heroArt.querySelectorAll(".float-sticker, .float-flower")) : [];
     var sparkles = heroArt ? Array.prototype.slice.call(heroArt.querySelectorAll(".sparkle")) : [];
     var sprigA = heroArt ? heroArt.querySelector(".sprig-a img") : null;
     var sprigB = heroArt ? heroArt.querySelector(".sprig-b img") : null;
@@ -300,9 +300,10 @@
         ground.style.transform =
           "translateX(-50%) translate3d(" + (x * 8).toFixed(2) + "px, " + (y * 3).toFixed(2) + "px, 0)";
       }
-      floatStickers.forEach(function (el, i) {
+      floatItems.forEach(function (el, i) {
         var k = (i % 2 === 0 ? 1 : -1) * (4 + i * 1.6);
-        el.style.translate = (x * k).toFixed(2) + "px " + (y * k * 0.6).toFixed(2) + "px";
+        el.style.setProperty("--par-x", (x * k).toFixed(2) + "px");
+        el.style.setProperty("--par-y", (y * k * 0.6).toFixed(2) + "px");
       });
       sparkles.forEach(function (el, i) {
         var k = (i % 2 === 0 ? -1 : 1) * 5;
@@ -327,6 +328,118 @@
     window.requestAnimationFrame(loop);
   }
 
+  /* ---------- 首页：可以拖、可以点的小贴纸 ---------- */
+
+  function initPlayfulStickers() {
+    var heroArt = document.querySelector(".hero-art");
+    if (!heroArt) return;
+    var items = heroArt.querySelectorAll(".float-sticker, .float-flower");
+    Array.prototype.forEach.call(items, function (el) {
+      var drag = null;
+
+      el.addEventListener("dragstart", function (event) {
+        event.preventDefault();
+      });
+
+      el.addEventListener("pointerdown", function (event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        if (drag) return;
+        var artRect = heroArt.getBoundingClientRect();
+        var rect = el.getBoundingClientRect();
+        drag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          baseX: parseFloat(el.dataset.dragX || "0") || 0,
+          baseY: parseFloat(el.dataset.dragY || "0") || 0,
+          minDx: artRect.left - rect.left,
+          maxDx: artRect.right - rect.right,
+          minDy: artRect.top - rect.top,
+          maxDy: artRect.bottom - rect.bottom,
+          moved: false
+        };
+        try {
+          el.setPointerCapture(event.pointerId);
+        } catch (err) {
+          /* pointer capture 不支持时仍可正常使用鼠标拖动 */
+        }
+        el.classList.add("is-dragging");
+        event.preventDefault();
+      });
+
+      el.addEventListener("pointermove", function (event) {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        var dx = event.clientX - drag.startX;
+        var dy = event.clientY - drag.startY;
+        if (!drag.moved && Math.hypot(dx, dy) > 4) drag.moved = true;
+        if (!drag.moved) return;
+        dx = Math.max(drag.minDx, Math.min(drag.maxDx, dx));
+        dy = Math.max(drag.minDy, Math.min(drag.maxDy, dy));
+        var nextX = drag.baseX + dx;
+        var nextY = drag.baseY + dy;
+        el.dataset.dragX = nextX.toFixed(2);
+        el.dataset.dragY = nextY.toFixed(2);
+        el.style.setProperty("--drag-x", nextX.toFixed(2) + "px");
+        el.style.setProperty("--drag-y", nextY.toFixed(2) + "px");
+      });
+
+      function finish(event) {
+        if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+        var moved = drag.moved;
+        var pointerId = drag.pointerId;
+        drag = null;
+        if (el.hasPointerCapture && el.hasPointerCapture(pointerId)) {
+          try {
+            el.releasePointerCapture(pointerId);
+          } catch (err) {
+            /* 忽略释放失败 */
+          }
+        }
+        el.classList.remove("is-dragging");
+        if (!moved && event && event.type !== "pointercancel") {
+          el.classList.remove("is-popping");
+          void el.offsetWidth;
+          el.classList.add("is-popping");
+          window.setTimeout(function () {
+            el.classList.remove("is-popping");
+          }, 520);
+        }
+      }
+
+      el.addEventListener("pointerup", finish);
+      el.addEventListener("pointercancel", finish);
+    });
+  }
+
+  /* ---------- 首页：愿景板旁的小茜，点一下换句话 ---------- */
+
+  function initGuideChat() {
+    var guide = document.querySelector(".vision-guide");
+    if (!guide) return;
+    var bubble = guide.querySelector(".guide-bubble");
+    if (!bubble) return;
+    var lines = [
+      "看看我的四块蓝图",
+      "今天也在收集闪光",
+      "慢慢来，也会发芽",
+      "先把喜欢的贴上来",
+      "愿望在排队，别急"
+    ];
+    var index = 0;
+    var timer = null;
+    guide.addEventListener("click", function () {
+      index = (index + 1) % lines.length;
+      bubble.textContent = lines[index];
+      bubble.classList.remove("is-talking");
+      void bubble.offsetWidth;
+      bubble.classList.add("is-talking");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        bubble.classList.remove("is-talking");
+      }, 520);
+    });
+  }
+
   /* ---------- 启动 ---------- */
 
   bindContent();
@@ -335,5 +448,7 @@
   renderNotesPreview();
   renderNotesPage();
   renderAbout();
+  initGuideChat();
+  initPlayfulStickers();
   initMascotMotion();
 })();
