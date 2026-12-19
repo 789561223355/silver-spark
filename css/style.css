@@ -541,6 +541,202 @@ button {
   animation: guideTalk 0.45s ease;
 }
 
+.vision-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+}
+
+.vision-head-actions [hidden] {
+  display: none !important;
+}
+
+.vision-edit-btn[aria-pressed="true"] {
+  background: var(--leaf-soft);
+}
+
+.vision-edit-hint {
+  font-family: var(--font-round);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.vision-md-panel {
+  margin: 6px 0 30px;
+  padding: 24px;
+  scroll-margin-top: 110px;
+  border: 2px solid var(--outline);
+  border-radius: 26px;
+  background: linear-gradient(166deg, #fffdf7 58%, #fff6fb 100%);
+  box-shadow: var(--shadow);
+}
+
+.vision-md-panel[hidden] {
+  display: none !important;
+}
+
+.vision-md-head {
+  margin-bottom: 14px;
+}
+
+.vision-md-head h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.vision-md-help {
+  margin: 0;
+  max-width: 65em;
+  font-family: var(--font-round);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.vision-md-help code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(35, 51, 42, 0.07);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92em;
+}
+
+.vision-md-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.vision-md-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 480px;
+  resize: vertical;
+  padding: 16px;
+  border: 2px solid var(--outline);
+  border-radius: 18px;
+  background: #fffdf7;
+  box-shadow: 3px 3px 0 rgba(35, 51, 42, 0.12);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vision-md-input:focus {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.vision-md-preview {
+  min-height: 480px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 16px;
+  border: 1.5px dashed rgba(35, 51, 42, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.vision-md-preview-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.vision-md-preview-intro {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vision-md-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.vision-md-cards .vision-card {
+  padding: 18px 18px 16px;
+}
+
+.vision-md-cards .vision-card h3 {
+  font-size: 19px;
+}
+
+.vision-md-cards .vision-subtitle {
+  font-size: 11px;
+}
+
+.vision-md-cards .vision-list li {
+  font-size: 13px;
+}
+
+.vision-md-cards .vision-add-item,
+.vision-md-cards .vision-item-remove {
+  display: none !important;
+}
+
+.vision-md-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.vision-md-status {
+  min-height: 1.3em;
+  margin: 0;
+  font-family: var(--font-round);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--leaf-strong);
+}
+
+.vision-md-status.is-error {
+  color: #b23a4f;
+}
+
+.vision-md-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.vision-md-actions .board-btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.vision-md-empty {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+#vision.is-md-editing .vision-head-actions,
+#vision.is-md-editing .board-module,
+#vision.is-md-editing #vision-groups {
+  display: none !important;
+}
+
 .inline-tag {
   display: inline-block;
   padding: 1px 8px;
@@ -1334,6 +1530,118 @@ button {
 .vision-list li.is-warning::before {
   left: 12px;
   top: 1.1em;
+}
+
+.vision-item-text {
+  display: inline;
+}
+
+.vision-head-copy code,
+.vision-card code,
+.vision-md-preview code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(35, 51, 42, 0.07);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+}
+
+.vision-head-copy a,
+.vision-card a,
+.vision-md-preview a {
+  color: var(--leaf-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vision-card del,
+.vision-md-preview del {
+  opacity: 0.65;
+}
+
+.vision-item-remove,
+.vision-add-item {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--outline);
+  background: var(--paper);
+  font-family: var(--font-round);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.vision-item-remove {
+  position: absolute;
+  top: 0.1em;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.vision-item-remove:hover {
+  background: var(--pink-soft);
+  transform: rotate(6deg);
+}
+
+.vision-add-item {
+  gap: 4px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-style: dashed;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.vision-add-item:hover {
+  background: var(--leaf-soft);
+  transform: translateY(-1px);
+}
+
+#vision.is-editing .vision-list li {
+  padding-right: 34px;
+}
+
+#vision.is-editing .vision-item-text {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+#vision.is-editing .vision-item-remove {
+  display: inline-flex;
+}
+
+#vision.is-editing .vision-add-item {
+  display: inline-flex;
+}
+
+#vision:not(.is-editing) .vision-subtitle:empty {
+  display: none;
+}
+
+#vision.is-editing [contenteditable="true"] {
+  outline: 1.5px dashed var(--leaf-strong);
+  outline-offset: 3px;
+  border-radius: 8px;
+  cursor: text;
+}
+
+#vision.is-editing [contenteditable="true"]:focus {
+  outline: 2px solid var(--pink-strong);
+  outline-offset: 3px;
+}
+
+#vision.is-editing [contenteditable="true"]:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(63, 88, 73, 0.42);
+  pointer-events: none;
 }
 
 /* ---------- 愿景 ---------- */
@@ -2343,6 +2651,21 @@ button {
   }
 }
 
+@media (max-width: 860px) {
+  .vision-md-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-md-input {
+    min-height: 360px;
+  }
+
+  .vision-md-preview {
+    min-height: 0;
+    max-height: 480px;
+  }
+}
+
 @media (max-width: 720px) {
   .wrap {
     width: min(100% - 28px, var(--maxw));
@@ -2399,6 +2722,31 @@ button {
   .vision-groups::after {
     width: 160px;
     opacity: 0.28;
+  }
+
+  .vision-md-panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .vision-md-head h3 {
+    font-size: 21px;
+  }
+
+  .vision-md-input {
+    min-height: 320px;
+    padding: 13px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .vision-md-preview {
+    padding: 12px;
+    max-height: 430px;
+  }
+
+  .vision-md-actions {
+    margin-left: 0;
   }
 
   .mascot-wrap {

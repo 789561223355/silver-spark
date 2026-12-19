@@ -95,13 +95,40 @@
         <div class="section-head vision-head">
           <div class="vision-head-copy">
             <p class="section-label">01 / VISION BOARD</p>
-            <h2 data-bind="vision.title">愿景板 · 蓝图</h2>
-            <p class="section-note" data-bind="vision.intro">内有定力与底气，外有锋芒与作品；在疏朗留白里校准方向、状态与步履。</p>
+            <h2 data-bind="vision.title" data-placeholder="写一个愿景标题">愿景板 · 蓝图</h2>
+            <p class="section-note" data-bind="vision.intro" data-placeholder="写一句愿景说明">内有定力与底气，外有锋芒与作品；在疏朗留白里校准方向、状态与步履。</p>
+            <div class="vision-head-actions">
+              <button class="board-btn vision-edit-btn" type="button" data-vision-edit aria-pressed="false">✎ 编辑文字</button>
+              <button class="board-btn" type="button" data-vision-md-open aria-controls="vision-md-panel" aria-expanded="false">Markdown 编辑</button>
+              <button class="board-btn" type="button" data-vision-reset-text hidden>恢复默认文字</button>
+              <span class="vision-edit-hint" data-vision-edit-hint hidden>点标题、说明或每条文字直接改，支持 Markdown；改动只保存在当前浏览器</span>
+            </div>
           </div>
           <button class="vision-guide" type="button" aria-label="和小茜说句话" title="和小茜说句话">
             <span class="guide-bubble" aria-live="polite">看看我的四块蓝图</span>
             <img class="guide-head" src="assets/xiaoqian-head.png" alt="" loading="lazy">
           </button>
+        </div>
+
+        <div class="vision-md-panel" id="vision-md-panel" data-vision-md-panel role="region" aria-label="用 Markdown 编辑愿景板" hidden>
+          <div class="vision-md-head">
+            <div>
+              <h3>用 Markdown 编辑愿景板</h3>
+              <p class="vision-md-help">用 <code>#</code> 写标题、<code>##</code> 写四个方向、<code>-</code> 写每条愿景；正文支持 <code>**加粗**</code>、<code>*斜体*</code>、<code>~~删除线~~</code>、<code>`代码`</code>、<code>[链接](https://…)</code>。四个方向按顺序对应 01–04。</p>
+            </div>
+          </div>
+          <div class="vision-md-grid">
+            <textarea class="vision-md-input" data-vision-md-input spellcheck="false" aria-label="愿景板 Markdown 内容"></textarea>
+            <div class="vision-md-preview" data-vision-md-preview aria-label="Markdown 预览"></div>
+          </div>
+          <div class="vision-md-foot">
+            <p class="vision-md-status" data-vision-md-status role="status"></p>
+            <div class="vision-md-actions">
+              <button class="board-btn" type="button" data-vision-md-reset>恢复默认文字</button>
+              <button class="board-btn" type="button" data-vision-md-cancel>取消</button>
+              <button class="board-btn board-btn-holo" type="button" data-vision-md-apply>应用到愿景板</button>
+            </div>
+          </div>
         </div>
 
         <div class="board-module vision-board" data-board-module="vision">
