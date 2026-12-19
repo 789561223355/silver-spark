@@ -1,5 +1,6 @@
 /* ============================================================
-   一根茜草 · 01 / 02 图片洞洞板
+   一根茜草 · 愿景板图片洞洞板
+   - 原 01 我的梦 / 02 愿景的图片洞洞板已合并为一块
    - 默认图来自参考文件里的 01 / 02 图片
    - 支持上传、替换、删除、拖拽排版
    - 改动保存在当前浏览器 localStorage（不会影响其他访客）
@@ -15,14 +16,14 @@
   var TAPE_COLORS = ["#d9f2c4", "#ffe6a3", "#ffd6ec", "#cfe8ff", "#e4d9ff"];
 
   var DEFAULT_ITEMS = {
-    dream: [
+    vision: [
       {
         id: "dream-desk",
         src: "assets/board/dream-desk.webp",
         alt: "暖光书桌 · 通透秩序",
-        x: 6,
-        y: 7,
-        w: 36,
+        x: 3,
+        y: 4,
+        w: 30,
         rot: -4.5,
         z: 1,
         tape: "#d9f2c4"
@@ -31,35 +32,33 @@
         id: "dream-gallery",
         src: "assets/board/dream-gallery.webp",
         alt: "极简展厅 · 聚光标杆",
-        x: 56,
-        y: 27,
-        w: 33,
+        x: 35,
+        y: 24,
+        w: 28,
         rot: 3.2,
         z: 2,
         tape: "#ffe6a3"
-      }
-    ],
-    vision: [
+      },
       {
         id: "vision-room",
         src: "assets/board/vision-room.webp",
         alt: "柔和光影 · 契合自我的空间",
-        x: 7,
-        y: 13,
-        w: 38,
+        x: 67,
+        y: 5,
+        w: 28,
         rot: 3,
-        z: 1,
+        z: 3,
         tape: "#ffd6ec"
       },
       {
         id: "vision-dancer",
         src: "assets/board/vision-dancer.webp",
         alt: "舞者剪影 · 行止舒展",
-        x: 57,
-        y: 8,
-        w: 30,
+        x: 58,
+        y: 46,
+        w: 27,
         rot: -4,
-        z: 2,
+        z: 4,
         tape: "#cfe8ff"
       }
     ]
@@ -67,7 +66,7 @@
 
   var state = null;
   var boards = {};
-  var pendingReplace = { dream: null, vision: null };
+  var pendingReplace = { vision: null };
 
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
@@ -106,15 +105,19 @@
       if (!raw) return fallback;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return fallback;
-      var out = {};
-      ["dream", "vision"].forEach(function (key) {
-        if (Array.isArray(parsed[key])) {
-          out[key] = parsed[key].map(normalizeItem).filter(Boolean);
-        } else {
-          out[key] = clone(DEFAULT_ITEMS[key]);
-        }
-      });
-      return out;
+
+      // 兼容合并前保存的两块洞洞板：把 dream 和 vision 的图片合到一块。
+      var visionItems = Array.isArray(parsed.vision)
+        ? parsed.vision.map(normalizeItem).filter(Boolean)
+        : null;
+      var dreamItems = Array.isArray(parsed.dream)
+        ? parsed.dream.map(normalizeItem).filter(Boolean)
+        : null;
+
+      if (visionItems && dreamItems) return { vision: visionItems.concat(dreamItems) };
+      if (visionItems) return { vision: visionItems };
+      if (dreamItems) return { vision: dreamItems };
+      return fallback;
     } catch (err) {
       console.warn("读取洞洞板缓存失败：", err);
       return fallback;
@@ -532,7 +535,7 @@
     window.addEventListener("resize", function () {
       if (timer) window.clearTimeout(timer);
       timer = window.setTimeout(function () {
-        ["dream", "vision"].forEach(function (key) {
+        ["vision"].forEach(function (key) {
           clampBoard(key);
         });
       }, 160);
@@ -541,7 +544,7 @@
 
   function init() {
     state = loadState();
-    ["dream", "vision"].forEach(function (key) {
+    ["vision"].forEach(function (key) {
       var info = boardInfo(key);
       if (!info) return;
       boards[key] = info;

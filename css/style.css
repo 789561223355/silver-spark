@@ -1007,6 +1007,150 @@ button {
   line-height: 1;
 }
 
+/* ---------- 愿景板（合并原 01 我的梦 / 02 愿景） ---------- */
+
+.vision-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.vision-card {
+  position: relative;
+  padding: 24px 24px 22px;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background: linear-gradient(
+    168deg,
+    var(--paper) 54%,
+    var(--tone-soft, var(--pink-soft)) 160%
+  );
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vision-card:nth-child(4n + 1) {
+  transform: rotate(-0.9deg);
+}
+
+.vision-card:nth-child(4n + 2) {
+  transform: rotate(0.8deg);
+}
+
+.vision-card:nth-child(4n + 3) {
+  transform: rotate(0.7deg);
+}
+
+.vision-card:nth-child(4n) {
+  transform: rotate(-0.8deg);
+}
+
+.vision-card:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.vision-card .tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 70px;
+  height: 18px;
+  border: 1px solid rgba(35, 51, 42, 0.12);
+  border-radius: 2px;
+  background: var(--tone-tape, #ffd7ef);
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.vision-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vision-index {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1.5px solid var(--outline);
+  border-radius: 999px;
+  background: var(--tone-soft, var(--pink-soft));
+  font-family: var(--font-round);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.vision-star {
+  color: var(--tone-strong, var(--pink-strong));
+  font-size: 20px;
+  line-height: 1;
+}
+
+.vision-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.38;
+}
+
+.vision-subtitle {
+  margin: 0 0 16px;
+  font-family: var(--font-round);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.vision-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vision-list li {
+  position: relative;
+  padding-left: 19px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.vision-list li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-strong, var(--pink-strong));
+}
+
+.vision-list li.is-warning {
+  margin-top: 2px;
+  padding: 9px 12px 9px 30px;
+  border: 1.5px solid var(--outline);
+  border-radius: 14px;
+  background: var(--tone-soft, var(--pink-soft));
+  font-weight: 600;
+  box-shadow: 2px 2px 0 rgba(35, 51, 42, 0.18);
+}
+
+.vision-list li.is-warning::before {
+  left: 12px;
+  top: 1.1em;
+}
+
 /* ---------- 愿景 ---------- */
 
 .mirror-card {
@@ -1685,6 +1829,13 @@ button {
   display: none;
 }
 
+.vision-board .pegboard {
+  width: 100%;
+  height: auto;
+  min-height: 340px;
+  aspect-ratio: 2.1 / 1;
+}
+
 .pegboard {
   position: relative;
   height: clamp(320px, 38vw, 440px);
@@ -2056,10 +2207,15 @@ button {
   }
 
   .dream-grid,
+  .vision-groups,
   .notes-preview {
     grid-template-columns: 1fr;
   }
 
+  .vision-card:nth-child(4n + 1),
+  .vision-card:nth-child(4n + 2),
+  .vision-card:nth-child(4n + 3),
+  .vision-card:nth-child(4n),
   .dream-card:nth-child(3n + 1),
   .dream-card:nth-child(3n + 2),
   .dream-card:nth-child(3n),
@@ -2072,7 +2228,8 @@ button {
     transform: none;
   }
 
-  .dream-card:hover {
+  .dream-card:hover,
+  .vision-card:hover {
     transform: translateY(-3px);
   }
 

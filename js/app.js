@@ -1,6 +1,6 @@
 /* ============================================================
    一根茜草 · 交互与渲染
-   - 首页：梦、愿景、最近手记、工作桥、关于
+   - 首页：愿景板、最近手记、工作桥、关于
    - 手记页：全部手记 + 标签筛选
    - IP 形象：眼球分层跟随 + 3D 轻摆 + 场景视差
    ============================================================ */
@@ -66,44 +66,38 @@
     }).join("");
   }
 
-  /* ---------- 首页：我的梦 ---------- */
+  /* ---------- 首页：愿景板（原 01 / 02 合并） ---------- */
 
-  function renderDreams() {
-    var grid = document.getElementById("dream-grid");
-    if (!grid) return;
-    var dreams = Array.isArray(S.dreams) ? S.dreams : [];
-    if (!dreams.length) {
-      grid.innerHTML = '<p class="empty">愿望清单还空着，先留一个位置给未来。</p>';
+  function renderVision() {
+    var groupsEl = document.getElementById("vision-groups");
+    if (!groupsEl) return;
+    var vision = S.vision || {};
+    var groups = Array.isArray(vision.groups) ? vision.groups : [];
+    if (!groups.length) {
+      groupsEl.innerHTML = '<p class="empty">愿景板还空着，先留四个位置给未来。</p>';
       return;
     }
-    grid.innerHTML = dreams.map(function (d, i) {
-      var tone = d.tone || ["pink", "leaf", "sky", "mint", "butter", "lilac"][i % 6];
+    var defaultTones = ["butter", "pink", "leaf", "lilac"];
+    groupsEl.innerHTML = groups.map(function (group, i) {
+      var tone = group.tone || defaultTones[i % defaultTones.length];
+      var items = Array.isArray(group.items) ? group.items : [];
+      var list = items.map(function (item) {
+        var warning = /闭嘴吧|少说两句/.test(String(item));
+        return '<li' + (warning ? ' class="is-warning"' : '') + '>' + esc(item) + '</li>';
+      }).join("");
       return (
-        '<article class="dream-card tone-' + esc(tone) + '">' +
+        '<article class="vision-card tone-' + esc(tone) + '">' +
           '<span class="tape" aria-hidden="true"></span>' +
-          '<span class="dream-status">' + esc(d.status || "愿望") + '</span>' +
-          '<h3>' + esc(d.title || "") + '</h3>' +
-          '<p>' + esc(d.note || "") + '</p>' +
-          '<span class="dream-star" aria-hidden="true">✦</span>' +
+          '<div class="vision-card-top">' +
+            '<span class="vision-index">' + esc(group.index || String(i + 1).padStart(2, "0")) + '</span>' +
+            '<span class="vision-star" aria-hidden="true">✦</span>' +
+          '</div>' +
+          '<h3>' + esc(group.title || "") + '</h3>' +
+          (group.subtitle ? '<p class="vision-subtitle">' + esc(group.subtitle) + '</p>' : '') +
+          '<ul class="vision-list">' + list + '</ul>' +
         '</article>'
       );
     }).join("");
-  }
-
-  /* ---------- 首页：愿景 ---------- */
-
-  function renderVision() {
-    var vision = S.vision || {};
-    var quote = document.getElementById("vision-quote");
-    if (quote) quote.innerHTML = esc(vision.quote || "").replace(/\n/g, "<br>");
-    var keywords = document.getElementById("vision-keywords");
-    if (keywords && Array.isArray(vision.keywords)) {
-      keywords.innerHTML = vision.keywords.map(function (k) {
-        return '<span class="keyword">' + esc(k) + '</span>';
-      }).join("");
-    }
-    var foot = document.getElementById("vision-foot");
-    if (foot && vision.foot) foot.textContent = vision.foot;
   }
 
   /* ---------- 手记卡片 ---------- */
@@ -337,7 +331,6 @@
 
   bindContent();
   renderFacts();
-  renderDreams();
   renderVision();
   renderNotesPreview();
   renderNotesPage();
